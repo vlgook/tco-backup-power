@@ -65,4 +65,8 @@ python tests/ui_test.py
 
 Кліматичні дані: ERA5 через Open-Meteo.com (CC BY 4.0). Карта: © учасники OpenStreetMap, CARTO, Esri.
 
+## Ліцензія
+
+[MIT](LICENSE). Вбудована бібліотека карт [Leaflet](https://leafletjs.com) має власну ліцензію BSD-2-Clause.
+
 Розробка: Володимир Гук, ELKO Ukraine · energy@elko.ua
