@@ -13,18 +13,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       # модель: копія в index.html = model.json, функції відомі рушію, немає #NAME? і #VALUE!
       - name: Model test
         run: node tests/model_test.js
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
       - name: Browser
-        run: pip install playwright && python -m playwright install --with-deps chromium
+        run: pip install playwright==1.66.1 && python -m playwright install --with-deps chromium
 
       - name: UI test
         run: python tests/ui_test.py
