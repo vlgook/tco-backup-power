@@ -15,6 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # модель: копія в index.html = model.json, функції відомі рушію, немає #NAME? і #VALUE!
+      - name: Model test
+        run: node tests/model_test.js
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

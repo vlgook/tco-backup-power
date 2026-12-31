@@ -52,12 +52,19 @@
 - горизонт 20 років, дисконтування, частку вітру з погодинних даних;
 - межі правдоподібності, одиниці в полях, зіпсовані файли, клавіатуру й мобільну ширину 380 px.
 
-Окремо тест звіряє еталон тестового прикладу. GitHub Actions запускає його в кожному pull request і після кожної зміни в `main`.
+Окремо тест звіряє еталон тестового прикладу.
+
+`tests/model_test.js` перевіряє саму модель без браузера: копія в `index.html` збігається з `model.json`, кожна функція у формулах відома рушію, і жодна клітинка з типовими значеннями не дає `#NAME?` чи `#VALUE!`. GitHub Actions запускає його в кожному pull request і після кожної зміни в `main`.
 
 ```
 pip install playwright && python -m playwright install chromium
 python tests/ui_test.py
+node tests/model_test.js
 ```
+
+## Модель
+
+Формули й типові значення лежать у `model.json`, одна клітинка на рядок, тож зміни моделі видно в diff. Застосунок лишається одним HTML-файлом: після правки `model.json` запустіть `python tools/embed_model.py`, і модель вшиється в `index.html`.
 
 ## Обмеження
 
@@ -69,4 +76,6 @@ python tests/ui_test.py
 
 [MIT](LICENSE). Вбудована бібліотека карт [Leaflet](https://leafletjs.com) має власну ліцензію BSD-2-Clause.
 
-Розробка: Володимир Гук, ELKO Ukraine · energy@elko.ua
+## Автор
+
+© 2026 [Володимир Гук](https://www.linkedin.com/in/vladimirguk/), ELKO Ukraine · energy@elko.ua
